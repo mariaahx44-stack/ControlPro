@@ -1,5 +1,7 @@
 # ControlPro
 
+**Publicación sin pagos:** [Render Free + Neon Free](docs/PUBLICACION_GRATUITA.md). Configuración preparada; pendiente de conectar Neon y verificar el despliegue.
+
 **Nueva versión de entrega:** [Laravel MVC + SQL + API de siete módulos](laravel/README.md). Incluye Bootstrap, Chart.js, SweetAlert2 y Font Awesome, pruebas y cuenta con permisos. Se ejecuta localmente; su publicación requiere hosting PHP. La web publicada sigue utilizando la PWA anterior.
 
 [Documentación PDF](docs/ControlPro_Documentacion.pdf) · [Análisis y diagramas](docs/ANALISIS_DISENO.md) · [Guion de exposición](docs/GUION_EXPOSICION.md)

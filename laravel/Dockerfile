@@ -1,6 +1,6 @@
 FROM php:8.4-apache
-RUN apt-get update && apt-get install -y --no-install-recommends libonig-dev libsqlite3-dev libzip-dev unzip \
-    && docker-php-ext-install -j$(nproc) mbstring pdo_sqlite zip opcache \
+RUN apt-get update && apt-get install -y --no-install-recommends libonig-dev libsqlite3-dev libpq-dev libzip-dev unzip \
+    && docker-php-ext-install -j$(nproc) mbstring pdo_sqlite pdo_pgsql zip opcache \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
