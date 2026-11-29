@@ -2,7 +2,7 @@
 
 **Ruta elegida por la usuaria: sin pagos.** Usar [PUBLICACION_GRATUITA.md](PUBLICACION_GRATUITA.md), Render Free y Neon Free. Los pasos de SQLite con disco de pago se conservan solo como referencia; no están autorizados para contratar.
 
-Estado: contenedor y configuración preparados. **Todavía no desplegado**: hace falta añadir Render a ChatGPT, vincular la cuenta y seleccionar servicio/almacenamiento. No se crea ni contrata un plan desde estos archivos.
+Estado: contenedor y configuración preparados. **La ruta gratuita ya está desplegada:** https://controlpro-mariah.onrender.com. La configuración SQLite con disco de esta guía no se utilizó. No se crea ni contrata un plan desde estos archivos.
 
 Render puede ejecutar PHP mediante Docker. La base SQLite debe vivir en un disco persistente; el disco requiere un servicio de pago. No desplegar esta versión en almacenamiento efímero: perdería datos al reiniciar. Confirmar el precio del servicio y del disco con la cuenta conectada antes de contratar. Fuente: https://render.com/docs/disks
 

@@ -67,4 +67,4 @@ Recorrido: login → resumen → módulo → nuevo/editar → `fetch` JSON → v
 
 ## Entrega y límites
 
-La PWA y la API Worker de vehículos tienen enlaces públicos anteriores. Laravel se entrega ejecutable localmente, con pruebas y recursos de interfaz incluidos. Para publicar Laravel falta un servidor compatible con PHP y SQL; no se ejecuta en el alojamiento estático/Worker actual. Las capturas corresponden a navegador en tamaños emulados, no certifican pruebas en dispositivos físicos. La exposición y grabación final corresponden a la estudiante.
+La PWA y la API Worker de vehículos tienen enlaces públicos anteriores. Laravel se entrega ejecutable localmente y publicado en https://controlpro-mariah.onrender.com con Render Free y PostgreSQL en Neon Free. Incluye pruebas y recursos locales de interfaz. No depende del alojamiento estático/Worker anterior. Las capturas corresponden a navegador en tamaños emulados, no certifican pruebas en dispositivos físicos. La exposición y grabación final corresponden a la estudiante.

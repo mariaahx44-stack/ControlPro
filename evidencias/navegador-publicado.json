@@ -1,0 +1,29 @@
+{
+  "url": "https://controlpro-mariah.onrender.com",
+  "viewports": [
+    "1440x1000",
+    "820x1180",
+    "390x844"
+  ],
+  "method": "Navegador real con respuestas de la publicación. Solicitudes retransmitidas por el verificador debido a restricciones de red del navegador de prueba.",
+  "mobileOverflow": false,
+  "darkMode": true,
+  "exports": [
+    {
+      "format": "pdf",
+      "bytes": 1720,
+      "signature": "25504446"
+    },
+    {
+      "format": "docx",
+      "bytes": 8632,
+      "signature": "504b0304"
+    },
+    {
+      "format": "xlsx",
+      "bytes": 6682,
+      "signature": "504b0304"
+    }
+  ],
+  "javaScriptErrors": []
+}

@@ -19,6 +19,6 @@ Render Free puede dormir tras 15 minutos sin tráfico y tardar aproximadamente u
 
 Fuentes: https://render.com/docs/free.md y https://neon.com/pricing
 
-## Estado y verificación
+## Estado verificado
 
-Esta guía prepara la publicación; no certifica que ya esté desplegada. Antes de dar un enlace como terminado: validar la construcción Docker, migraciones PostgreSQL, login, CRUD, permisos, exportaciones, HTTPS y persistencia después de un redeploy. Mantener la PWA anterior y sus datos intactos. El espacio offline sigue siendo independiente de la base de datos SQL.
+Publicado y verificado: https://controlpro-mariah.onrender.com. Docker construido, migraciones PostgreSQL ejecutadas, login válido, diez módulos con HTTP 200 y 17 comprobaciones API correctas. Persistencia del registro ficticio y la sesión comprobada después de un nuevo despliegue. Las variables de inicialización de la cuenta se retiraron. La PWA anterior conserva sus datos y el espacio offline sigue independiente de SQL.

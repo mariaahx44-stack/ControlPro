@@ -61,7 +61,7 @@ La versión Laravel necesita PHP y acceso al servidor para trabajar con SQL. En 
 El sitio publicado sigue siendo la PWA anterior:
 https://controlpro-alquileres.ing-jeanfamilia.chatgpt.site
 
-Su API de vehículos publicada permanece independiente. **Este backend Laravel aún no está publicado**: requiere alojamiento con PHP 8.2+, document root en `laravel/public`, permisos de escritura en `storage` y `bootstrap/cache`, HTTPS, base SQL persistente y variables privadas. El alojamiento estático/Worker actual no ejecuta PHP. Esta rama no modifica registros del sitio publicado.
+Su API de vehículos publicada permanece independiente. **Laravel publicado:** https://controlpro-mariah.onrender.com (Render Free y Neon Free). Para reproducir el despliegue en otro servidor requiere alojamiento con PHP 8.2+, document root en `laravel/public`, permisos de escritura en `storage` y `bootstrap/cache`, HTTPS, base SQL persistente y variables privadas. El alojamiento estático/Worker actual no ejecuta PHP. Esta rama no modifica registros del sitio publicado.
 
 Para producción: `composer install --no-dev --optimize-autoloader`, establecer `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` con HTTPS, `SESSION_SECURE_COOKIE=true`, generar clave única, migrar y crear cuenta administrativa de forma privada. Realizar respaldo antes de migraciones. No usar `artisan serve` como servidor público. No cargar el seeder en una agencia real.
 
@@ -71,7 +71,7 @@ Para producción: `composer install --no-dev --optimize-autoloader`, establecer 
 php artisan test
 ```
 
-Última ejecución local: **14 pruebas, 67 aserciones**, con PHP 8.4.28 y SQLite. Cubren login, permisos, CRUD, placas, fechas, pagos, conversión, navegación y configuración. Los archivos de pruebas usan credenciales ficticias de fábrica, nunca las del usuario.
+Última ejecución local: **16 pruebas, 74 aserciones**, con PHP 8.4.28 y SQLite. Cubren login, permisos, CRUD, placas, fechas, pagos, conversión, navegación y configuración. Los archivos de pruebas usan credenciales ficticias de fábrica, nunca las del usuario.
 
 Las dependencias Composer se excluyen del repositorio. En el entorno restringido de Windows, las comprobaciones de permisos ACL de PHP devolvían falsos negativos; se ajustaron únicamente tres comprobaciones de la copia local de `vendor` para ejecutar las pruebas. Ninguna modificación a dependencias se entrega. En un entorno PHP normal se instala el framework original desde `composer.lock`.
 

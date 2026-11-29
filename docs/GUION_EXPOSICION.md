@@ -12,11 +12,11 @@ Duración orientativa: 5 minutos. Usar únicamente datos ficticios. No mostrar c
 | 3:15–3:50 | «El reporte muestra alquileres por mes, cobros y mantenimiento. Estos valores no se presentan como utilidad contable.» | Reportes, selector de mes y descargar PDF o Excel. |
 | 3:50–4:20 | «Esta versión sigue MVC: rutas, controladores, servicio de negocio, modelos, SQL y vistas. Bootstrap organiza las pantallas; Chart.js grafica y SweetAlert2 confirma acciones.» | Carpetas `laravel/` y botón Consultar API, JSON/estado HTTP. |
 | 4:20–4:45 | «La interfaz se adapta a computadora, tableta y móvil. El modo local sin conexión utiliza su propia base en este dispositivo y no sincroniza automáticamente con SQL.» | Cambiar tamaño, abrir menú móvil y Configuración. |
-| 4:45–5:00 | «El repositorio incluye código, instalación, pruebas y documentación. La PWA ya tiene enlace público; la versión Laravel se demuestra localmente y requiere alojamiento PHP para publicarse.» | README, PDF y Pull Request de la rama de entrega. |
+| 4:45–5:00 | «El repositorio incluye código, instalación, pruebas y documentación. Laravel ya tiene enlace público, con PHP en Render Free y PostgreSQL en Neon Free.» | README, PDF y Pull Request de la rama de entrega. |
 
 ## Preparación
 
-1. Abrir Laravel con `php artisan serve`, iniciar sesión con cuenta creada de forma privada y cargar datos ficticios con `db:seed` si se necesita una base de demostración.
+1. Abrir https://controlpro-mariah.onrender.com (o ejecutar localmente con `php artisan serve`), iniciar sesión con cuenta creada de forma privada y cargar datos ficticios con `db:seed` si se necesita una base de demostración.
 2. Reservar un vehículo libre en fechas futuras. No reutilizar fechas ocupadas por los cuatro registros de ejemplo.
 3. Crear un cliente nuevo sin relaciones para poder eliminarlo al mostrar el CRUD.
 4. Tener abiertas las herramientas de red del navegador. Enviar el formulario y mostrar POST 201 o PUT 200 y la respuesta JSON, sin cookies ni tokens.
