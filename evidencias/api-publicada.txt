@@ -1,0 +1,15 @@
+Prueba HTTP real - 29/11/2026
+API: https://controlpro-api-mariah.ing-jeanfamilia.chatgpt.site
+
+POST /api/login: 200
+GET sin credenciales: 401
+POST tarifa inválida: 400
+POST vehículo ficticio: 201
+POST placa repetida: 409
+GET vehículo creado: 200
+PUT vehículo: 200
+GET colección persistida: 200
+DELETE vehículo de prueba: 200
+OPTIONS origen de la web: 204, CORS autorizado
+
+El vehículo ficticio fue eliminado al terminar. No se modificaron datos locales.

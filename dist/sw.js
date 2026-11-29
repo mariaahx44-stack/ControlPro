@@ -1,0 +1,5 @@
+const CACHE='controlpro-rentals-v2-15';
+const ASSETS=['./','./index.html','./app.mjs?v=api15','./core.mjs','./vehicle-api.mjs','./samples.mjs','./store.mjs','./style.css','./theme.js?v=api15','./theme.css?v=api15','./feminine.css','./redesign.css','./accents.css?v=api15','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./car.svg','./report-export.js'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('controlpro-rentals-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})())});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin)return;if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(async()=>await caches.match('./index.html')));else if(ASSETS.some(a=>new URL(a,self.registration.scope).pathname===u.pathname))e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});

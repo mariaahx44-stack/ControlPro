@@ -1,0 +1,16 @@
+ControlPro - Evidencias automatizadas
+Fecha: 29/11/2026
+Copia de entrega derivada de be63b8720c75a2a02079a478af2dc553e0d3658b.
+Adaptación: alta inicial de administrador sin credenciales predefinidas.
+
+> node test-core.mjs
+PASS: fechas, disponibilidad, conversión de reserva, pagos parciales, cheques, garantías, devolución, historial y respaldo.
+
+> node test-samples.mjs
+PASS: cuatro ejemplos por módulo, relaciones válidas, carga única y conservación de registros previos.
+
+> node test-render.mjs
+PASS: renderizado de todos los módulos vacíos/con datos, formularios y archivos offline. No sustituye QA visual en navegador.
+PASS: login administrativo sin registro de clientes.
+
+No se adjuntan capturas multidispositivo ni evidencia de una API remota.
