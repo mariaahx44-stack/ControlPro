@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-29",
+  "url": "https://controlpro-mariah.onrender.com",
+  "storage": "PostgreSQL 17 en Neon Free",
+  "servicePlan": "Render Free",
+  "tests": [
+    {
+      "test": "CSRF",
+      "status": 419,
+      "expected": 419
+    },
+    {
+      "test": "Validación cliente",
+      "status": 422,
+      "expected": 422
+    },
+    {
+      "test": "Crear cliente",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "test": "Editar cliente",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "test": "Crear vehículo",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "test": "Placa duplicada",
+      "status": 422,
+      "expected": 422
+    },
+    {
+      "test": "Crear reserva",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "test": "Cruce de fechas",
+      "status": 422,
+      "expected": 422
+    },
+    {
+      "test": "Método no admitido",
+      "status": 422,
+      "expected": 422
+    },
+    {
+      "test": "Registrar pago",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "test": "Convertir reserva",
+      "status": 201,
+      "expected": 201
+    },
+    {
+      "test": "Conversión repetida",
+      "status": 422,
+      "expected": 422
+    },
+    {
+      "test": "Proteger vehículo relacionado",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "test": "Limpiar dato ficticio pagos",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "test": "Limpiar dato ficticio alquileres",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "test": "Limpiar dato ficticio reservas",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "test": "Limpiar dato ficticio vehiculos",
+      "status": 200,
+      "expected": 200
+    }
+  ],
+  "persistenceAfterRedeploy": "Comprobada: el cliente ficticio y la sesión se conservaron después del despliegue dep-dc6blhc9v7es73dbqmag. Registro de prueba eliminado al terminar.",
+  "deployedCommit": "fb194793dad7d224fb8bfdc35ebf544769e129de",
+  "initialDeploy": "dep-dc6bjj4ipgvc73ce6lb0",
+  "verificationDeploy": "dep-dc6blhc9v7es73dbqmag"
+}

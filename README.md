@@ -1,80 +1,40 @@
 # ControlPro
 
-Sistema web de gestión para una agencia de alquiler de vehículos. Interfaz en español, adaptable a computadora, tableta y móvil, con modo claro y oscuro y archivos disponibles sin conexión después de la primera carga.
+**Laravel publicado:** https://controlpro-mariah.onrender.com
 
-**Web publicada:** https://controlpro-alquileres.ing-jeanfamilia.chatgpt.site
+Sistema en español para una agencia de alquiler de vehículos. Servicio Render Free y PostgreSQL 17 en Neon Free, sin contratar planes de pago. Puede dormir sin uso y tardar al volver a abrir; ambos planes tienen cuotas gratuitas.
 
-## Alcance actual
+[PDF con logo y capturas](docs/ControlPro_Documentacion.pdf) · [Instalación Laravel](laravel/README.md) · [Análisis y diagramas](docs/ANALISIS_DISENO.md) · [Guion de exposición](docs/GUION_EXPOSICION.md) · [Evidencia HTTP](evidencias/api-laravel-publicada.json)
 
-Los registros se guardan en IndexedDB dentro de cada navegador. No existe sincronización automática entre dispositivos ; la API de vehículos utiliza su propia base de datos en la nube. El inicio de sesión es local; no equivale a autenticación de servidor. La URL publicada conserva su propia información local y no recibe los datos creados al ejecutar esta copia.
+## Funciones y arquitectura
 
-## Módulos
+Resumen, Clientes, Vehículos, Reservas, Seguimientos, Alquileres, Pagos, Mantenimiento, Reportes y Configuración. Siete módulos con CRUD SQL y API JSON. Cuentas administrativas o de consulta, sin registro público. Contraseñas hash, sesión, CSRF y permisos en servidor.
 
-Resumen, Clientes, Vehículos, Reservas, Seguimientos, Alquileres, Pagos, Mantenimiento, Reportes y Configuración.
+Placas únicas, fechas sin cruces, conversión de reservas conservando pagos y devolución con kilometraje. Solo Efectivo, Transferencia y Cheque; garantías y cheques pendientes separados de los cobros de alquiler. Reportes PDF/DOCX/XLSX, cuenta, contraseña, copia de datos y modo claro/oscuro. Cuatro registros ficticios por módulo en la publicación inicial.
 
-- CRUD con campos obligatorios y protección de registros relacionados.
-- Validación de placas, fechas y disponibilidad; rechazo de cruces de fechas.
-- Conversión de reservas en alquileres y registro de devoluciones.
-- Pagos únicamente en efectivo, transferencia y cheque; garantías separadas del ingreso.
-- Historial de acuerdos y próximos contactos con clientes.
-- Reportes mensuales y exportación PDF, DOCX y XLSX.
-- Respaldo y restauración locales.
-- Cuatro registros ficticios iniciales por módulo para explorar las funciones.
+Laravel 12 MVC: rutas → controladores y permisos → servicio → Eloquent/SQL → Blade/JSON. Bootstrap, Chart.js, SweetAlert2 y Font Awesome incluidos localmente con licencias. Código PHP en laravel/. SQLite local y PostgreSQL publicado. No hay contraseña administrativa predeterminada en el código.
 
-## Ejecutar en la computadora
+## Verificación
 
-Requiere Node.js 22 o superior. No necesita instalar paquetes para ejecutar la web.
+- Suite local: **16 pruebas, 74 aserciones**, con SQLite y PHP 8.4.28.
+- Publicación: **17 comprobaciones HTTP** de CRUD, CSRF, placas, fechas, pagos, conversión e integridad.
+- Diez módulos con HTTP 200; API sin sesión 401.
+- Cliente ficticio y sesión conservados después de un nuevo despliegue; dato temporal eliminado al terminar.
+- Docker PHP/Apache construido y ejecutado en Render; migraciones reales en PostgreSQL.
+- Capturas de la publicación en tamaños emulados 1440×1000, 820×1180 y 390×844, sin desborde móvil. Las solicitudes se retransmitieron mediante el verificador por las restricciones de red del navegador de pruebas; se conservaron las respuestas reales del servidor.
 
-```bash
-node server.cjs
-```
+No se afirma una suite PHPUnit completa sobre PostgreSQL: el entorno local bloqueó el puerto TCP 5432. Las migraciones y reglas del negocio se comprobaron desde el servicio real. Ver evidencias/api-laravel-publicada.json y evidencias/laravel-pruebas.txt.
 
-Abre http://127.0.0.1:8799 en el navegador. En la primera apertura, crea tu propia cuenta de administración. Después entra con los datos que acabas de elegir.
+## Offline y versión anterior
 
-**Esta copia pública no contiene las credenciales de la propietaria.** Su única adaptación frente al código de la publicación es la configuración inicial de una cuenta local propia, en lugar de incluir un verificador de acceso predefinido. No modifica la web publicada ni sus registros.
+Configuración permite abrir /offline/: PWA con IndexedDB y caché, independiente de SQL. Prepararla una vez con conexión. No sincroniza automáticamente datos ni cuentas con la nube. Prueba offline local: 19 recursos y recarga sin red.
 
-## Probar
+La PWA anterior continúa en https://controlpro-alquileres.ing-jeanfamilia.chatgpt.site y su API independiente en https://controlpro-api-mariah.ing-jeanfamilia.chatgpt.site. Los registros del usuario no se importaron ni reemplazaron al publicar Laravel.
 
-Desde la raíz del proyecto:
+dist/, api/, server.cjs y tests Node corresponden a esa versión anterior. Para ejecutarla: node server.cjs y abrir http://127.0.0.1:8799; crear una cuenta local propia, independiente de los accesos remotos.
 
-```bash
-node test-core.mjs
-node test-samples.mjs
-node test-render.mjs
-```
+## Despliegue y privacidad
 
-Las pruebas de plantillas usan un DOM simulado; no sustituyen pruebas visuales reales. Consulta [los resultados](evidencias/pruebas.txt) y el [guion de demostración](evidencias/DEMOSTRACION.md).
+Consultar [PUBLICACION_GRATUITA.md](docs/PUBLICACION_GRATUITA.md). No subir .env, claves, contraseñas, bases SQLite, respaldos ni datos personales. La copia pública no incluye credenciales del servidor. Recibos operativos, no facturas fiscales.
 
-## Uso sin conexión e instalación
-
-Abre primero con internet, espera que indique que está preparada para uso sin conexión y luego prueba la aplicación sin red. Para publicación se necesita HTTPS; localhost permite las pruebas locales. El navegador puede ofrecer instalar la PWA. No abras `index.html` directamente como archivo.
-
-Antes de borrar datos del navegador o cambiar de dirección, descarga un respaldo desde Configuración > Respaldos. Restaurar reemplaza los registros del dispositivo; no combina bases de datos.
-
-## Estructura
-
-```text
-dist/                 Interfaz, reglas de negocio, IndexedDB, estilos y PWA
-docs/                 Documentación académica
-evidencias/           Resultados de pruebas y guía de demostración
-server.cjs            Servidor local estático
-test-core.mjs         Pruebas de reglas del negocio
-test-samples.mjs      Integridad de los registros ficticios
-test-render.mjs       Pruebas de plantillas y recursos offline
-```
-
-## Documentación y evidencias
-
-[Documentación PDF](docs/ControlPro_Documentacion.pdf). Las capturas reales en PC, tableta y móvil y el video de demostración todavía deben adjuntarse. Los datos ficticios de prueba no representan operaciones reales.
-
-## Pendiente para completar la consigna
-
-La API de vehículos está publicada, conectada mediante el botón Vehículos > API de vehículos y probada contra el servidor real. Falta integrar reservas, clientes y pagos al servidor y definir sincronización offline. Consulta [el contrato API](docs/API.md) y [la evidencia HTTP](evidencias/api-publicada.txt).
-
-No subir contraseñas, archivos `.env`, respaldos de producción ni información personal de clientes. Los recibos y comprobantes son operativos internos; no se presentan como facturas fiscales.
-
-## API de vehículos
-
-En Vehículos > API de vehículos, pulsa Conectar API. La publicación de la API tiene credenciales propias; no se incluyen en este repositorio. Crear una cuenta local en esta copia no concede acceso a la API remota. El token se conserva en memoria y se retira al cerrar sesión. Hay caché de la última consulta para lectura sin conexión. No se mezclan ni suben automáticamente los datos locales.
-
-El código backend está en `api/`. La API publicada es https://controlpro-api-mariah.ing-jeanfamilia.chatgpt.site.
+La grabación y exposición final corresponden a la estudiante.

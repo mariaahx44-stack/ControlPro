@@ -1,0 +1,17 @@
+<?php
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+return new class extends Migration {
+ public function up(): void {
+  Schema::table('users',function(Blueprint $t){$t->string('username')->nullable()->unique();$t->string('role')->default('consulta');});
+  Schema::create('clients',function(Blueprint $t){$t->uuid('id')->primary();$t->string('name',150);$t->string('phone',25);$t->string('email',150)->nullable();$t->string('document',60)->nullable()->unique();$t->string('address',300)->nullable();$t->string('status')->default('Activo');$t->text('note')->nullable();$t->timestamps();});
+  Schema::create('vehicles',function(Blueprint $t){$t->uuid('id')->primary();$t->string('brand',60);$t->string('model',80);$t->string('plate',30)->unique();$t->unsignedSmallInteger('year');$t->string('type');$t->unsignedInteger('mileage')->default(0);$t->unsignedBigInteger('rate');$t->string('status')->default('Disponible');$t->timestamps();});
+  Schema::create('reservations',function(Blueprint $t){$t->uuid('id')->primary();$t->string('code')->unique();$t->foreignUuid('client_id')->constrained()->restrictOnDelete();$t->foreignUuid('vehicle_id')->constrained()->restrictOnDelete();$t->date('start');$t->date('end');$t->unsignedBigInteger('rate');$t->unsignedInteger('days');$t->unsignedBigInteger('total');$t->string('status');$t->text('note')->nullable();$t->timestamps();$t->index(['vehicle_id','start','end']);});
+  Schema::create('followups',function(Blueprint $t){$t->uuid('id')->primary();$t->foreignUuid('client_id')->constrained()->restrictOnDelete();$t->foreignUuid('vehicle_id')->nullable()->constrained()->restrictOnDelete();$t->text('note');$t->json('history')->nullable();$t->date('next_date');$t->string('status');$t->timestamps();});
+  Schema::create('rentals',function(Blueprint $t){$t->uuid('id')->primary();$t->string('code')->unique();$t->foreignUuid('client_id')->constrained()->restrictOnDelete();$t->foreignUuid('vehicle_id')->constrained()->restrictOnDelete();$t->foreignUuid('reservation_id')->nullable()->unique()->constrained()->restrictOnDelete();$t->date('start');$t->date('end');$t->unsignedInteger('days');$t->unsignedBigInteger('rate');$t->unsignedBigInteger('total');$t->string('status');$t->unsignedInteger('start_mileage');$t->unsignedInteger('end_mileage')->nullable();$t->date('return_date')->nullable();$t->string('fuel')->nullable();$t->text('note')->nullable();$t->timestamps();$t->index(['vehicle_id','start','end']);});
+  Schema::create('payments',function(Blueprint $t){$t->uuid('id')->primary();$t->foreignUuid('rental_id')->nullable()->constrained()->restrictOnDelete();$t->foreignUuid('reservation_id')->nullable()->constrained()->restrictOnDelete();$t->unsignedBigInteger('amount');$t->string('method');$t->string('concept');$t->date('date');$t->string('status');$t->string('reference')->nullable();$t->timestamps();});
+  Schema::create('maintenances',function(Blueprint $t){$t->uuid('id')->primary();$t->foreignUuid('vehicle_id')->constrained()->restrictOnDelete();$t->string('service',150);$t->date('start');$t->date('end');$t->unsignedBigInteger('cost');$t->string('status');$t->text('note')->nullable();$t->timestamps();$t->index(['vehicle_id','start','end']);});
+ }
+ public function down():void {foreach(['payments','rentals','followups','reservations','maintenances','vehicles','clients'] as $table)Schema::dropIfExists($table);Schema::table('users',function(Blueprint $t){$t->dropColumn(['username','role']);});}
+};

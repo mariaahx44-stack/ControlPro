@@ -1,0 +1,5 @@
+const CACHE='controlpro-laravel-offline-v1';
+const assets=['/offline/','/offline/index.html','/offline/app.mjs?v=api15','/offline/core.mjs','/offline/store.mjs','/offline/samples.mjs','/offline/vehicle-api.mjs','/offline/report-export.js','/offline/style.css','/offline/feminine.css','/offline/redesign.css','/offline/accents.css?v=api15','/offline/theme.js?v=api15','/offline/theme.css?v=api15','/offline/icon.svg','/offline/icon-192.png','/offline/icon-512.png','/offline/car.svg','/offline/manifest.webmanifest'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>caches.match('/offline/index.html')));else if(u.pathname.startsWith('/offline/'))e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});

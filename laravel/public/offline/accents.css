@@ -1,0 +1,48 @@
+/* Brand colors without the illustrated logo. */
+:root{--blue:#3766cf;--purple:#8244bb;--ink:#402547;--line:#e6d8ee}
+.brandmark,img[src="logo.png"],img[src$="/logo.png"]{display:none!important}
+.brand i{color:#ad2998}.sidebar .brand,.loginart .brand{color:#613576}
+.primary,.loginbox .primary{background:linear-gradient(110deg,#b52b9c,#8545ba 65%,#416bcf);box-shadow:0 5px 15px #a32e9b22;color:#fff}
+.nav button.active,.nav button.active:hover{background:linear-gradient(105deg,#f5d9ed,#e9d9f7 65%,#e1edfc);color:#813583}
+.nav button.active .ico{color:#a62d96}
+.hero{background:linear-gradient(110deg,#f6dcef,#edddfa 58%,#dceffe);border-color:#e5d0ef}
+.hero .eyebrow{color:#8b398b}.hero:after{border-color:#d29ce0;background:#e9d9f730}
+.stat{border-top:3px solid #af3fa6}.stat:nth-child(2){border-top-color:#3994bd;background:#f0f8fc}.stat:nth-child(3){border-top-color:#8d4ac2;background:#f6effc}.stat:nth-child(4){border-top-color:#c33d9e;background:#fdf0f8}.stat:nth-child(5){border-top-color:#4a76d8;background:#f0f4fd}
+.stat .label .ico{color:#93409e;background:#f2e2f6}.stat:nth-child(2) .ico,.stat:nth-child(5) .ico{color:#3867b9;background:#e4edfc}
+.secondary,.settings-access{color:#824096;background:#f3e9fa;border-color:#e7d4f1}
+.settingsnav button.active{background:linear-gradient(115deg,#a33799,#7550b4);border-color:#9143a5}
+th{background:linear-gradient(100deg,#f3e5f7,#edf0fd);color:#704783}.rowactions button,.rowactions a{color:#7950b4;background:#f0e9fa}
+.barcol .bar{background:linear-gradient(#b896ed,#7850c6)}.barcol:last-child .bar{background:linear-gradient(#df8dce,#b32b97)}
+.loginart{background:linear-gradient(145deg,#f3d3ea,#dfc9f1 58%,#cce7fa)}.loginbadge{background:#f3e3f7;color:#8d398b}
+input:focus,select:focus,textarea:focus{outline-color:#a15bcc;box-shadow:0 0 0 4px #bc6be21a}
+.quick .ico{color:#9843ae}.event .date{background:#eaf0fc;color:#4b61a1}#toast{background:#71408e}
+@media(max-width:600px){.hero{background:linear-gradient(120deg,#f6dcef,#e9dcfa 65%,#dceffe)}}
+@media print{.hero,th{background:white}.stat{border-top-color:#ddd}.primary{box-shadow:none}}
+/* Compact section headings across every module. */
+.hero{min-height:0;padding:18px 26px;margin-bottom:18px;border-radius:19px}
+.hero h1{font-size:29px;line-height:1.15;margin:5px 0 6px}
+.hero p{font-size:14px;line-height:1.4;max-width:100%;margin:0}
+.hero .eyebrow{font-size:10px;letter-spacing:1.6px}
+.hero:after{width:155px;height:155px;top:-100px;right:-30px}
+.hero:before{width:110px;height:110px;bottom:-85px;right:55px}
+@media(max-width:600px){.hero{min-height:0;padding:15px 18px;margin-bottom:15px;border-radius:17px}.hero h1{font-size:25px;margin:4px 0 5px}.hero p{font-size:14px;max-width:100%}.hero .eyebrow{font-size:10px}}
+@media print{.hero{padding:0}}
+/* Slim module heading: replaces the tall introductory banner. */
+section.hero{min-height:0!important;height:auto!important;padding:12px 20px!important;margin-bottom:14px!important;border-radius:14px!important}
+section.hero>div{display:flex;align-items:baseline;gap:18px;width:100%;min-width:0}
+section.hero .eyebrow{display:none!important}
+section.hero h1{font-size:24px!important;line-height:1.25!important;margin:0!important;flex-shrink:0}
+section.hero p{font-size:14px!important;line-height:1.4!important;margin:0!important;max-width:none!important;color:#735774}
+section.hero:before,section.hero:after,section.hero>img{display:none!important}
+@media(max-width:850px){section.hero>div{display:block}section.hero h1{font-size:23px!important}section.hero p{margin-top:3px!important}}
+@media(max-width:600px){section.hero{padding:10px 14px!important}section.hero h1{font-size:22px!important}section.hero p{font-size:14px!important}}
+.register-action{border-top:1px solid #ecdfed;margin-top:18px;padding-top:18px;display:grid;gap:10px;text-align:center;font-size:14px;color:#7c697f}.register-action button{width:100%;min-height:46px}.client-space{max-width:1500px;margin:auto;padding:20px}.client-space main{padding:24px 0}.client-brand{display:block;text-decoration:none;font-size:25px}.client-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.client-space .topbar{gap:12px;flex-wrap:wrap;height:auto;min-height:72px;padding:14px 22px}@media(max-width:600px){.client-space{padding:12px}.client-space .topbar{position:static;padding:12px}.client-brand{font-size:22px}.client-space .topbar .pill{display:none}.client-stats{grid-template-columns:1fr 1fr}.client-space .stats .stat:last-child{grid-column:1/-1}}
+
+/* Fixed light appearance, independent of the system theme. */
+:root{color-scheme:only light}
+
+/* Centered login without an introductory side panel. */
+.login{display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:28px 18px;gap:0;background:radial-gradient(ellipse at top,#f1def4,transparent 65%),#faf5fb}.login .loginform{width:100%;padding:0;display:flex;align-items:center;justify-content:center}.login .loginbox{width:100%;max-width:440px;margin:0}.login .loginbox h2{font-size:30px}@media(max-width:600px){.login{padding:24px 18px}.login .loginbox{padding:26px}.login .loginbox h2{font-size:28px}}
+
+/* mariah.x44 wordmark */
+.sidebar .brand{font-size:31px;letter-spacing:-1.2px}.brand i{font-weight:600}.mobilebrand{font-size:21px}@media(max-width:600px){.sidebar.open .brand{font-size:31px}}
