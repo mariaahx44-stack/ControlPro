@@ -1,0 +1,22 @@
+ControlPro — 29/11/2026
+Entorno: PHP 8.4.28, PHPUnit 11.5.58, SQLite, Laravel 12.
+Comando equivalente: php artisan test
+Ejecutado directamente con vendor/phpunit/phpunit/phpunit en el entorno local.
+Resultado: OK (14 tests, 67 assertions), 2.302 s.
+
+Cobertura funcional:
+- Sin sesión: API 401, pantalla inicial redirige al login.
+- Consulta: lectura 200, creación y formulario administrativo 403.
+- Clientes: crear, consultar, editar, eliminar y buscar inexistente 404.
+- Placas duplicadas normalizadas: 422.
+- Fechas inválidas y ocupadas: 422; total calculado por servidor.
+- Borrar vehículo relacionado: 409.
+- Convertir reserva: 201, pagos conservados; repetición 422.
+- Pago por método no admitido o mayor al saldo: 422.
+- Cheque pendiente aceptado; transferencia pendiente rechazada.
+- Diez módulos renderizados con datos de ejemplo.
+- Login válido e inválido, cierre de sesión.
+- Cuenta: contraseña actual obligatoria; no permite elevar rol.
+- Respaldo: solo administrador, excluye cuentas y contraseñas.
+
+Nota del entorno: Windows restringido devuelve falsos negativos al consultar ACL con PHP is_writable/is_readable. Se sustituyeron solo en vendor local dos comprobaciones de directorio (PackageManifest/ProviderRepository) por existencia y la comprobación de lectura del bootstrap de PHPUnit por existencia de archivo. Vendor no se entrega ni se publica. El código de aplicación no omite permisos y los tests verifican Gates y autenticación.

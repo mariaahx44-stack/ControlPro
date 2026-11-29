@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('title','Resumen general')
+@section('subtitle','El pulso de tu agencia, en un vistazo.')
+@section('content')
+<div class="row g-3 mb-4">@foreach($counts as $label=>$value)<div class="col-6 col-xl-3"><section class="card stat-card tint-{{ $loop->index }}"><span>{{ $label }}</span><strong>{{ $value }}</strong></section></div>@endforeach</div>
+<div class="row g-4"><section class="col-xl-7"><div class="card panel h-100"><h2>Cobros de alquiler · últimos seis meses</h2><div class="chart-container"><canvas id="income-chart" aria-label="Cobros de alquiler por mes" role="img"></canvas></div><p class="small text-secondary mb-0">Solo pagos registrados de alquiler. Garantías separadas.</p></div></section><section class="col-xl-5"><div class="card panel h-100"><h2>Últimos seguimientos</h2>@forelse($followups as $f)<div class="activity"><strong>{{ $f->client->name }}</strong><p>{{ $f->note }}</p><span class="badge badge-soft">{{ $f->status }}</span> <small>{{ $f->next_date }}</small></div>@empty<p class="text-secondary">Todavía no hay seguimientos.</p>@endforelse</div></section><section class="col-12"><div class="card panel"><h2>Próximas devoluciones</h2><div class="row g-3">@forelse($rentals as $r)<div class="col-md-6 col-xl-3"><div class="activity"><strong>{{ $r->vehicle->brand }} {{ $r->vehicle->model }}</strong><p>{{ $r->client->name }}</p><span class="badge badge-soft">{{ $r->end }}</span></div></div>@empty<p class="text-secondary">Sin devoluciones pendientes.</p>@endforelse</div></div></section></div>
+<script id="chart-data" type="application/json">@json($chart)</script>
+@endsection

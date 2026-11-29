@@ -1,5 +1,10 @@
 # ControlPro
 
+**Nueva versión de entrega:** [Laravel MVC + SQL + API de siete módulos](laravel/README.md). Incluye Bootstrap, Chart.js, SweetAlert2 y Font Awesome, pruebas y cuenta con permisos. Se ejecuta localmente; su publicación requiere hosting PHP. La web publicada sigue utilizando la PWA anterior.
+
+[Documentación PDF](docs/ControlPro_Documentacion.pdf) · [Análisis y diagramas](docs/ANALISIS_DISENO.md) · [Guion de exposición](docs/GUION_EXPOSICION.md)
+
+
 Sistema web de gestión para una agencia de alquiler de vehículos. Interfaz en español, adaptable a computadora, tableta y móvil, con modo claro y oscuro y archivos disponibles sin conexión después de la primera carga.
 
 **Web publicada:** https://controlpro-alquileres.ing-jeanfamilia.chatgpt.site

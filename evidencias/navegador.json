@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-29",
+  "browser": "Playwright Chromium headless; tamaños emulados",
+  "viewports": [
+    "1440x1000",
+    "820x1180",
+    "390x844"
+  ],
+  "http": [
+    {
+      "method": "POST",
+      "path": "/api/clientes",
+      "status": 419
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes",
+      "status": 422
+    },
+    {
+      "method": "POST",
+      "path": "/api/clientes",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/clientes/01a229a4-ad65-77d2-af55-a1c79d146b5f",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/clientes/01a229a4-ad65-77d2-af55-a1c79d146b5f",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/clientes/01a229a4-ad65-77d2-af55-a1c79d146b5f",
+      "status": 200
+    }
+  ],
+  "exports": [
+    {
+      "format": "pdf",
+      "bytes": 1720,
+      "signature": "25504446",
+      "verification": "Blob generado con datos SQL; guardado por el verificador"
+    },
+    {
+      "format": "docx",
+      "bytes": 8632,
+      "signature": "504b0304",
+      "verification": "Blob generado con datos SQL; guardado por el verificador"
+    },
+    {
+      "format": "xlsx",
+      "bytes": 6682,
+      "signature": "504b0304",
+      "verification": "Blob generado con datos SQL; guardado por el verificador"
+    }
+  ],
+  "offlineCachedResources": 19,
+  "javaScriptErrors": []
+}
