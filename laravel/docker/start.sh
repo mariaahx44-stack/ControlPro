@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 : "${APP_KEY:?Configura APP_KEY privada antes de iniciar}"
+if [ -z "${APP_URL:-}" ] && [ -n "${RENDER_EXTERNAL_URL:-}" ]; then export APP_URL="$RENDER_EXTERNAL_URL"; fi
 case "${PORT:-10000}" in *[!0-9]*|'') echo 'PORT inválido' >&2; exit 1;; esac
 if [ "${DB_CONNECTION:-sqlite}" = 'pgsql' ]; then
   : "${DB_URL:?Configura DB_URL privada de PostgreSQL}"
@@ -20,7 +21,12 @@ else
 fi
 sed -i "s/^Listen .*/Listen ${PORT:-10000}/" /etc/apache2/ports.conf
 sed -i "s/<VirtualHost \*:10000>/<VirtualHost *:${PORT:-10000}>/" /etc/apache2/sites-available/000-default.conf
-php artisan migrate --force
+php artisan config:clear
+if [ -n "${DB_MIGRATION_URL:-}" ]; then
+  DB_URL="$DB_MIGRATION_URL" php artisan migrate --force
+else
+  php artisan migrate --force
+fi
 if [ "${INITIAL_ADMIN_USERNAME:-}" != '' ]; then php artisan controlpro:inicializar; fi
 php artisan config:cache
 php artisan view:cache
