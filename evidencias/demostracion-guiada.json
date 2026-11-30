@@ -1,0 +1,23 @@
+{
+  "site": "https://controlpro-mariah.onrender.com",
+  "operations": [
+    {
+      "method": "POST",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "status": 422
+    },
+    {
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "temporaryClientDeleted": true,
+  "material": "Video real con datos ficticios, sin audio y con instrucciones en pantalla"
+}
